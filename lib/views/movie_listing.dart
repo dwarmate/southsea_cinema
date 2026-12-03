@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:southsea_cinema/constants.dart';
 import 'package:southsea_cinema/widgets/nav_drawer.dart';
 import 'package:southsea_cinema/models/movie.dart';
+import 'package:southsea_cinema/widgets/primary_button.dart';
 
 class MovieListing extends StatefulWidget {
   final Movie movie;
@@ -64,14 +65,13 @@ class _MovieListingState extends State<MovieListing> {
             const SizedBox(height: 8),
             Text('Tickets selected: $_ticketQuantity'),
             const SizedBox(height: 12),
-            ElevatedButton(
+            PrimaryButton(
+              label: 'Add to order',
               onPressed: () {
                 setState(() {
-                  _bookingMessage =
-                      'Added $_ticketQuantity tickets to the order';
+                  _bookingMessage = 'Added $_ticketQuantity tickets to the order';
                 });
               },
-              child: const Text('Add to order'),
             ),
             const SizedBox(height: 8),
             Text(_bookingMessage),
