@@ -72,7 +72,8 @@ class _MovieListingState extends State<MovieListing> {
                 BasketRepository.shared.addTickets(movie, _ticketQuantity);
 
                 setState(() {
-                  _bookingMessage = 'Added $_ticketQuantity tickets to the order';
+                  _bookingMessage =
+                      'Added $_ticketQuantity tickets to the order';
                 });
               },
             ),

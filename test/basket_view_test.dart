@@ -12,8 +12,8 @@ void main() {
     addTearDown(basket.dispose);
 
     final movie = MovieRepository().getMovies().firstWhere(
-      (movie) => movie.id == 'red-notice',
-    );
+          (movie) => movie.id == 'red-notice',
+        );
     basket.addTickets(movie, 2);
 
     await tester.pumpWidget(
