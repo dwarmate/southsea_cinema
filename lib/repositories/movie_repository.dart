@@ -1,4 +1,6 @@
 import 'package:southsea_cinema/models/movie.dart';
+import 'dart:convert';
+import 'package:flutter/services.dart';
 
 class MovieRepository {
   List<Movie> getMovies() {
@@ -34,5 +36,14 @@ class MovieRepository {
     }
 
     return null;
+  }
+
+  Future<List<Movie>> loadMoviesFromAsset() async {
+    final source = await rootBundle.loadString('assets/data/movies.json');
+    final entries = jsonDecode(source) as List<dynamic>;
+
+    return List<Movie>.unmodifiable(
+      entries.map((entry) => Movie.fromJson(entry as Map<String, dynamic>)),
+    );
   }
 }

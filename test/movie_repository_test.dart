@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:southsea_cinema/repositories/movie_repository.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   group('MovieRepository', () {
     final repository = MovieRepository();
 
@@ -31,6 +32,14 @@ void main() {
 
     test('returns null for a missing ID', () {
       expect(repository.getMovieById('missing-movie'), isNull);
+    });
+
+    test('the JSON asset contains both cinema films', () async {
+      final movies = await MovieRepository().loadMoviesFromAsset();
+
+      expect(movies.map((movie) => movie.id), ['red-notice', '72-hours']);
+      expect(movies.map((movie) => movie.title), ['Red Notice', '72 Hours']);
+      expect(movies.map((movie) => movie.ticketPrice), [8.50, 9.00]);
     });
   });
 }
