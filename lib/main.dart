@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:southsea_cinema/screens/menu_screen.dart';
+import 'package:southsea_cinema/constants.dart';
 
 void main() {
   runApp(const SouthseaCinemaApp());
@@ -10,9 +11,17 @@ class SouthseaCinemaApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       title: 'Southsea Cinema',
       home: MenuScreen(),
+      theme: ThemeData(
+        appBarTheme: AppBarTheme(
+          backgroundColor: cinemaSurface,
+          iconTheme: IconThemeData(color: cinemaBrand),
+          titleTextStyle: cinemaHeaderStyle,
+          elevation: 0,
+        ),
+      ),
     );
   }
 }
