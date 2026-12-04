@@ -44,6 +44,16 @@ class BasketView extends StatelessWidget {
               Text('Total: £${basket.total.toStringAsFixed(2)}'),
               const SizedBox(height: 12),
               PrimaryButton(label: 'Clear basket', onPressed: basket.clear),
+              const SizedBox(height: 8),
+              PrimaryButton(
+                label: 'Checkout',
+                onPressed: () {
+                  basket.clear();
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Checkout complete')),
+                  );
+                },
+              ),
             ],
           );
         },
