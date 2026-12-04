@@ -9,6 +9,7 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(const SouthseaCinemaApp());
+    await tester.pumpAndSettle();
 
     expect(find.text('Movie Menu'), findsOneWidget);
     expect(find.byType(MovieCard), findsNWidgets(2));
@@ -18,6 +19,7 @@ void main() {
   });
   testWidgets('Red Notice opens and shows booking feedback', (tester) async {
     await tester.pumpWidget(const SouthseaCinemaApp());
+    await tester.pumpAndSettle();
 
     final redNoticeCard = find.ancestor(
       of: find.text('Red Notice'),
