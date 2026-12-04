@@ -5,7 +5,9 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   group('MovieRepository', () {
     final repository = MovieRepository();
-    setUp(() async { await repository.loadMoviesFromAsset(); });
+    setUp(() async {
+      await repository.loadMoviesFromAsset();
+    });
 
     test('returns the two expected films', () {
       final movies = repository.getMovies();
