@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:southsea_cinema/models/movie.dart';
 import 'package:southsea_cinema/repositories/basket_repository.dart';
-import 'package:southsea_cinema/repositories/movie_repository.dart';
 import 'package:southsea_cinema/views/basket_view.dart';
 
 void main() {
@@ -11,9 +11,16 @@ void main() {
     final basket = BasketRepository();
     addTearDown(basket.dispose);
 
-    final movie = MovieRepository().getMovies().firstWhere(
-          (movie) => movie.id == 'red-notice',
-        );
+    const movie = Movie(
+      id: 'red-notice',
+      title: 'Red Notice',
+      synopsis: 'An FBI agent teams up with an art thief.',
+      ageRating: '12',
+      screeningTime: '6:00 PM',
+      ticketPrice: 8.50,
+      posterImagePath: 'assets/images/red_notice.jpeg',
+    );
+
     basket.addTickets(movie, 2);
 
     await tester.pumpWidget(

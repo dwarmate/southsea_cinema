@@ -1,13 +1,21 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:southsea_cinema/models/movie.dart';
 import 'package:southsea_cinema/repositories/basket_repository.dart';
 import 'package:southsea_cinema/repositories/movie_repository.dart';
 
 void main() {
-  final movies = MovieRepository().getMovies();
-  final redNotice = movies.firstWhere((movie) => movie.id == 'red-notice');
-  final seventyTwoHours = movies.firstWhere((movie) => movie.id == '72-hours');
+  TestWidgetsFlutterBinding.ensureInitialized();
 
+  late Movie redNotice;
+  late Movie seventyTwoHours;
   late BasketRepository basket;
+
+  setUpAll(() async {
+    final movies = await MovieRepository().loadMoviesFromAsset();
+
+    redNotice = movies.firstWhere((movie) => movie.id == 'red-notice');
+    seventyTwoHours = movies.firstWhere((movie) => movie.id == '72-hours');
+  });
 
   setUp(() {
     basket = BasketRepository();
